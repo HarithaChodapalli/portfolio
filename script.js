@@ -121,3 +121,63 @@ link.classList.add("active");
 });
 
 });
+
+// ===================================
+// EMAILJS CONTACT FORM
+// ===================================
+
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+
+    const sendBtn = document.getElementById("send-btn");
+    const formStatus = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = "Sending...";
+
+        formStatus.textContent = "";
+
+        try {
+
+            await emailjs.sendForm(
+                "service_rx2hnmn",
+                "template_ennqlte",
+                contactForm,
+                {
+                    publicKey: "l9cFEWr9058-NCEh7"
+                }
+            );
+
+            formStatus.textContent =
+                "Message sent successfully! Thank you for contacting me.";
+
+            formStatus.style.color = "green";
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("EmailJS Error:", error);
+
+            formStatus.textContent =
+                "Unable to send your message. Please try again.";
+
+            formStatus.style.color = "red";
+
+        } finally {
+
+            sendBtn.disabled = false;
+
+            sendBtn.innerHTML =
+                'Send Message <i class="fas fa-paper-plane"></i>';
+
+        }
+
+    });
+
+}
